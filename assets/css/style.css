@@ -1,0 +1,1403 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+/* ================= ROOT COLOR SYSTEM ================= */
+
+:root {
+
+  /* PRIMARY WHITE BASE */
+  --white-main: #FFFFFF;
+  --white-soft: #F8F8F8;
+  --white-cream: #F4F1ED;
+
+  /* TEXT */
+  --text-primary: #1A1A1A;
+  --text-secondary: #6E6E6E;
+  --text-muted: #A8A8A8;
+
+  /* GOLD ACCENT */
+  --accent-gold: #C6A75E;
+  --accent-gold-soft: #D8BF84;
+  --accent-dark-gold: #A7893F;
+
+  /* STRUCTURE */
+  --border-light: #E8E8E8;
+  --shadow-soft: rgba(0, 0, 0, 0.04);
+  --shadow-medium: rgba(0, 0, 0, 0.08);
+
+  /* BACKGROUND */
+  --bg-section: #FBFBFB;
+  --bg-elevated: #FFFFFF;
+}
+
+
+/* ================= GLOBAL RESET ================= */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Cormorant Garamond", serif;
+  background-color: var(--white-main);
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+body.no-scroll{
+  overflow: hidden;
+  height: 100vh;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ================= REVEAL ON SCROLL ================= */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: 
+    opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Optional Delay System */
+.reveal-delay-1 { transition-delay: 0.2s; }
+.reveal-delay-2 { transition-delay: 0.4s; }
+.reveal-delay-3 { transition-delay: 0.6s; }
+
+
+/* ================= NAVBAR ================= */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 30px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: transparent;
+  z-index: 1000;
+}
+
+
+/* Burger */
+
+.burger {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.burger span {
+  width: 28px;
+  height: 1.5px;
+  background: var(--accent-gold);
+  transition: all 0.4s ease;
+}
+
+
+/* Reservation Link */
+
+.reservation-link {
+  font-size: 14px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  position: relative;
+}
+
+.reservation-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0%;
+  height: 1px;
+  background: var(--accent-gold);
+  transition: width 0.4s ease;
+}
+
+.reservation-link:hover::after {
+  width: 100%;
+}
+
+
+/* ================= HERO ================= */
+
+.hero {
+  height: 100vh;
+  background: var(--white-cream);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+}
+
+.hero h1 {
+  font-size: 130px;
+  letter-spacing: 18px;
+  font-weight: 300;
+  color: var(--text-primary);
+  transition: transform 0.1s linear;
+  will-change: transform;
+}
+
+
+/* ================= MEGA MENU ================= */
+
+.mega-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: var(--white-main);
+  clip-path: circle(0% at 60px 60px);
+  transition: clip-path 0.9s cubic-bezier(0.77, 0, 0.175, 1);
+  display: flex;
+  align-items: center;
+  z-index: 999;
+}
+
+.mega-menu.active {
+  clip-path: circle(150% at 60px 60px);
+}
+
+.mega-inner {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 120px;
+  align-items: center;
+}
+
+
+/* LEFT MENU */
+
+.menu-content {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
+.menu-content a {
+  font-size: 48px;
+  font-weight: 300;
+  letter-spacing: 4px;
+  color: var(--text-primary);
+  transition: all 0.4s ease;
+}
+
+.menu-content a:hover {
+  color: var(--accent-gold);
+  transform: translateX(10px);
+}
+
+/* RIGHT PREVIEW */
+
+.menu-preview {
+  width: 45%;
+  display: flex;
+  justify-content: center;
+}
+
+.menu-preview img {
+  width: 80%;
+  max-width: 480px;
+  height: 520px;
+  object-fit: cover;
+
+  border-radius: 28px; /* smooth elegant curve */
+  
+  box-shadow: 0 30px 60px var(--shadow-soft);
+  transition: all 0.5s ease;
+}
+
+/* subtle luxury hover feel */
+.menu-preview img:hover {
+  transform: scale(1.03);
+}
+
+
+/* ================= BURGER ================= */
+
+.burger {
+  position: relative;
+  width: 28px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.burger span {
+  position: absolute;
+  width: 100%;
+  height: 1.5px;
+  background: var(--accent-gold);
+  left: 0;
+  transition: all 0.4s ease;
+}
+
+.burger span:nth-child(1) {
+  top: 0;
+}
+
+.burger span:nth-child(2) {
+  bottom: 0;
+}
+
+
+/* ================= BURGER ACTIVE (PERFECT X) ================= */
+
+.burger.active span:nth-child(1) {
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.burger.active span:nth-child(2) {
+  bottom: auto;
+  top: 50%;
+  transform: translateY(-50%) rotate(-45deg);
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 30px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: transparent;
+  z-index: 1000;
+}
+
+
+/* Burger */
+
+.burger {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.burger span {
+  width: 28px;
+  height: 1.5px;
+  background: var(--accent-gold);
+  transition: all 0.4s ease;
+}
+
+
+/* Reservation Link */
+
+.reservation-link {
+  font-size: 14px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  position: relative;
+}
+
+.reservation-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0%;
+  height: 1px;
+  background: var(--accent-gold);
+  transition: width 0.4s ease;
+}
+
+.reservation-link:hover::after {
+  width: 100%;
+}
+
+
+/* ================= HERO ================= */
+
+.hero {
+  height: 100vh;
+  background: var(--white-cream);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+}
+
+.hero h1 {
+  font-size: 130px;
+  letter-spacing: 18px;
+  font-weight: 300;
+  color: var(--text-primary);
+  transition: transform 0.1s linear;
+  will-change: transform;
+}
+
+
+/* ================= MEGA MENU ================= */
+
+.mega-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: var(--white-main);
+  clip-path: circle(0% at 60px 60px);
+  transition: clip-path 0.9s cubic-bezier(0.77, 0, 0.175, 1);
+  display: flex;
+  align-items: center;
+  z-index: 999;
+}
+
+.mega-menu.active {
+  clip-path: circle(150% at 60px 60px);
+}
+
+.mega-inner {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 120px;
+  align-items: center;
+}
+
+
+/* LEFT MENU */
+
+.menu-content {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
+.menu-content a {
+  font-size: 48px;
+  font-weight: 300;
+  letter-spacing: 4px;
+  color: var(--text-primary);
+  transition: all 0.4s ease;
+}
+
+.menu-content a:hover {
+  color: var(--accent-gold);
+  transform: translateX(10px);
+}
+
+/* RIGHT PREVIEW */
+
+.menu-preview {
+  width: 45%;
+  display: flex;
+  justify-content: center;
+}
+
+.menu-preview img {
+  width: 80%;
+  max-width: 480px;
+  height: 520px;
+  object-fit: cover;
+
+  border-radius: 28px; /* smooth elegant curve */
+  
+  box-shadow: 0 30px 60px var(--shadow-soft);
+  transition: all 0.5s ease;
+}
+
+/* subtle luxury hover feel */
+.menu-preview img:hover {
+  transform: scale(1.03);
+}
+
+
+/* ================= BURGER ================= */
+
+.burger {
+  position: relative;
+  width: 28px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.burger span {
+  position: absolute;
+  width: 100%;
+  height: 1.5px;
+  background: var(--accent-gold);
+  left: 0;
+  transition: all 0.4s ease;
+}
+
+.burger span:nth-child(1) {
+  top: 0;
+}
+
+.burger span:nth-child(2) {
+  bottom: 0;
+}
+
+
+/* ================= BURGER ACTIVE (PERFECT X) ================= */
+
+.burger.active span:nth-child(1) {
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.burger.active span:nth-child(2) {
+  bottom: auto;
+  top: 50%;
+  transform: translateY(-50%) rotate(-45deg);
+}
+
+@media (max-width: 768px) {
+
+  .navbar {
+    padding: 20px 24px;
+  }
+
+  .reservation-link {
+    display: none; /* clean mobile, cukup burger */
+  }
+
+  /* HERO */
+
+  .hero h1 {
+    font-size: 52px;
+    letter-spacing: 8px;
+  }
+
+  /* MEGA MENU */
+
+  .mega-inner {
+    flex-direction: column;
+    justify-content: center;
+    gap: 60px;
+    padding: 0 30px;
+    text-align: center;
+  }
+
+  .menu-content {
+    gap: 30px;
+  }
+
+  .menu-content a {
+    font-size: 28px;
+  }
+
+  .menu-preview {
+    width: 100%;
+  }
+
+  .menu-preview img {
+    width: 100%;
+    max-width: 320px;
+    height: 360px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .hero {
+  padding: 0 20px;
+}
+
+  .hero {
+  padding: 0 20px;
+}
+
+  .hero h1 {
+    font-size: 38px;
+    letter-spacing: 5px;
+  }
+
+  .menu-content a {
+    font-size: 22px;
+    letter-spacing: 2px;
+  }
+
+  .menu-preview img {
+    height: 300px;
+  }
+
+}
+
+/* ================= PHILOSOPHY SECTION ================= */
+
+.philosophy {
+  position: relative;
+  min-height: 120vh; /* cukup untuk animasi shrink */
+  display: flex;
+  align-items: flex-start; /* jangan center biar ga terlalu jauh dari hero */
+  justify-content: center;
+  padding-top: 18vh; /* jarak dari hero lebih rapat */
+  background: var(--white-main);
+  text-align: center;
+  overflow: hidden; /* jaga biar ga ada aneh-aneh */
+}
+
+/* Sticky container tetap sticky, jangan diubah */
+.philosophy-container {
+  position: sticky;
+  top: 15vh; /* posisi elegan, ga terlalu mepet */
+  width: 100%;
+}
+
+/* Line 1 - Shrink */
+.philo-line-1 {
+  font-size: 120px;
+  font-weight: 300;
+  transform-origin: center center;
+  transition: transform 0.1s linear;
+  will-change: transform;
+}
+
+/* Line 2 - Reveal */
+.philo-line-2 {
+  font-size: 48px;
+  font-weight: 300;
+  opacity: 0;
+  margin-top: 20px;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.philo-line-2.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ================= HORIZONTAL GALLERY ================= */
+
+.gallery-section {
+  position: relative;
+  height: 180vh; /* ruang untuk scroll trigger */
+  background: var(--white-main);
+}
+
+.gallery-wrapper {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  gap: 8vw;
+}
+
+/* LEFT LABEL */
+.gallery-label {
+  flex: 0 0 25%;
+  padding-left: 8vw;
+}
+
+.gallery-label h2 {
+  font-size: 64px;
+  font-weight: 300;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+/* IMAGES TRACK */
+.gallery-track {
+  display: flex;
+  gap: 40px;
+  padding-right: 10vw;
+  will-change: transform;
+}
+
+.gallery-track img {
+  height: 65vh; /* tidak terlalu tinggi */
+  border-radius: 20px;
+  object-fit: cover;
+}
+
+@media (max-width: 1024px) {
+
+  .philo-line-1 {
+    font-size: 80px;
+  }
+
+  .philo-line-2 {
+    font-size: 36px;
+  }
+
+  .gallery-label h2 {
+    font-size: 48px;
+  }
+
+  .gallery-track img {
+    height: 55vh;
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  .philosophy {
+    min-height: 100vh;
+    padding-top: 12vh;
+  }
+
+  .philosophy-container {
+    top: 12vh;
+  }
+
+  .philo-line-1 {
+    font-size: 42px;
+  }
+
+  .philo-line-2 {
+    font-size: 22px;
+    margin-top: 14px;
+  }
+
+  .gallery-section {
+    height: auto;
+  }
+
+  .gallery-wrapper {
+    position: relative;
+    height: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 40px;
+    padding: 80px 8vw;
+  }
+
+  .gallery-label {
+    padding-left: 0;
+  }
+
+  .gallery-label h2 {
+    font-size: 36px;
+  }
+
+  .gallery-track {
+    flex-direction: column;
+    gap: 24px;
+    transform: none !important; /* penting supaya JS scroll ga ganggu */
+    padding-right: 0;
+  }
+
+  .gallery-track img {
+    width: 100%;
+    height: 400px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .philo-line-1 {
+    font-size: 34px;
+  }
+
+  .philo-line-2 {
+    font-size: 18px;
+  }
+
+  .gallery-track img {
+    height: 300px;
+  }
+
+  .gallery-label h2 {
+    font-size: 28px;
+  }
+
+}
+
+/* ================= EXPERIENCES ================= */
+
+.experiences {
+  position: relative;
+  padding: 160px 8vw;
+  background: #f8f6f2; /* subtle warm tone */
+  overflow: hidden;
+}
+
+.exp-container {
+  display: flex;
+  gap: 8vw;
+  position: relative;
+  z-index: 2;
+}
+
+/* Background Image Layer */
+.exp-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  filter: brightness(0.9);
+  z-index: 1;
+}
+
+.exp-bg.active {
+  opacity: 0.15; /* subtle, jangan terlalu kuat */
+}
+
+/* LEFT TITLE */
+.exp-left {
+  flex: 0 0 30%;
+}
+
+.exp-left h2 {
+  font-size: 72px;
+  font-weight: 300;
+}
+
+/* RIGHT LIST */
+.exp-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+.exp-item h3 {
+  font-size: 28px;
+  font-weight: 400;
+  margin-bottom: 10px;
+  transition: transform 0.3s ease;
+}
+
+.exp-item p {
+  font-size: 16px;
+  color: #666;
+  max-width: 400px;
+}
+
+/* Hover underline effect */
+.exp-item {
+  cursor: pointer;
+  position: relative;
+}
+
+.exp-item::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0%;
+  height: 1px;
+  background: black;
+  transition: width 0.4s ease;
+}
+
+.exp-item:hover::after {
+  width: 60%;
+}
+
+.exp-item:hover h3 {
+  transform: translateX(5px);
+}   
+
+@media (max-width: 1024px) {
+
+  .experiences {
+    padding: 120px 6vw;
+  }
+
+  .exp-left h2 {
+    font-size: 56px;
+  }
+
+  .exp-item h3 {
+    font-size: 24px;
+  }
+
+  .exp-right {
+    gap: 40px;
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  .experiences {
+    padding: 100px 8vw;
+  }
+
+  .exp-container {
+    flex-direction: column;
+    gap: 60px;
+  }
+
+  .exp-left {
+    flex: unset;
+  }
+
+  .exp-left h2 {
+    font-size: 38px;
+  }
+
+  .exp-right {
+    gap: 32px;
+  }
+
+  .exp-item h3 {
+    font-size: 20px;
+  }
+
+  .exp-item p {
+    font-size: 14px;
+    max-width: 100%;
+  }
+
+  /* Background lebih subtle di mobile */
+  .exp-bg.active {
+    opacity: 0.08;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .exp-left h2 {
+    font-size: 30px;
+  }
+
+  .exp-item h3 {
+    font-size: 18px;
+  }
+
+}
+
+/* ================= LOCATION - URBAN ================= */
+
+.location.urban {
+  padding: 140px 8vw;
+  background: #ffffff;
+}
+
+.loc-header h2 {
+  font-size: 96px;
+  font-weight: 300;
+  margin-bottom: 80px;
+}
+
+.loc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 6vw;
+  align-items: center;
+}
+
+/* INFO SIDE */
+
+.loc-info h3 {
+  font-size: 28px;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.loc-info p {
+  font-size: 16px;
+  color: #555;
+  max-width: 380px;
+  margin-bottom: 40px;
+}
+
+.loc-meta {
+  display: flex;
+  gap: 20px;
+  font-size: 14px;
+  color: #888;
+  margin-bottom: 40px;
+}
+
+/* BUTTON */
+
+.loc-btn {
+  display: inline-block;
+  padding: 12px 28px;
+  border: 1px solid black;
+  text-decoration: none;
+  color: black;
+  transition: all 0.3s ease;
+}
+
+.loc-btn:hover {
+  background: black;
+  color: white;
+}
+
+/* MAP */
+
+.map-box {
+  width: 100%;
+  height: 480px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #eaeaea;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.08);
+}
+
+@media (max-width: 1024px) {
+
+  .location.urban {
+    padding: 120px 6vw;
+  }
+
+  .loc-header h2 {
+    font-size: 64px;
+    margin-bottom: 60px;
+  }
+
+  .map-box {
+    height: 420px;
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  .location.urban {
+    padding: 100px 8vw;
+  }
+
+  .loc-header h2 {
+    font-size: 38px;
+    margin-bottom: 50px;
+  }
+
+  .loc-grid {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+
+  .loc-info h3 {
+    font-size: 22px;
+  }
+
+  .loc-info p {
+    font-size: 14px;
+    max-width: 100%;
+  }
+
+  .loc-meta {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .map-box {
+    height: 350px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .loc-header h2 {
+    font-size: 30px;
+  }
+
+  .map-box {
+    height: 280px;
+  }
+
+}
+
+/* ================= TEAM ================= */
+
+.team {
+  padding: 160px 8vw;
+  background: #f9f9f9;
+}
+
+.team-header h2 {
+  font-size: 96px;
+  font-weight: 300;
+  margin-bottom: 100px;
+}
+
+/* FEATURED CHEF */
+
+.chef-feature {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 6vw;
+  align-items: center;
+  margin-bottom: 140px;
+}
+
+.chef-image img {
+  width: 100%;
+  border-radius: 12px;
+  filter: grayscale(100%);
+  transition: filter 0.6s ease;
+}
+
+.chef-image img:hover {
+  filter: grayscale(0%);
+}
+
+.chef-info h3 {
+  font-size: 36px;
+  margin-bottom: 8px;
+}
+
+.chef-info span {
+  font-size: 14px;
+  color: #888;
+  display: block;
+  margin-bottom: 30px;
+}
+
+.chef-info p {
+  font-size: 16px;
+  color: #555;
+  max-width: 400px;
+}
+
+/* TEAM GRID */
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 60px;
+}
+
+.team-member img {
+  width: 100%;
+  border-radius: 10px;
+  filter: grayscale(100%);
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.team-member:hover img {
+  transform: scale(1.03);
+  filter: grayscale(0%);
+}
+
+.team-member h4 {
+  margin-top: 20px;
+  font-size: 18px;
+}
+
+.team-member span {
+  font-size: 13px;
+  color: #777;
+}
+
+.team-img {
+  width: 100%;
+  aspect-ratio: 3 / 4; /* portrait elegant ratio */
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.team-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%);
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.team-member:hover .team-img img {
+  transform: scale(1.05);
+  filter: grayscale(0%);
+}
+
+@media (max-width: 1024px) {
+
+  .team {
+    padding: 120px 6vw;
+  }
+
+  .team-header h2 {
+    font-size: 64px;
+    margin-bottom: 80px;
+  }
+
+  .chef-info h3 {
+    font-size: 28px;
+  }
+
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  .team {
+    padding: 100px 8vw;
+  }
+
+  .team-header h2 {
+    font-size: 38px;
+    margin-bottom: 60px;
+  }
+
+  /* Featured Chef jadi vertical */
+  .chef-feature {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    margin-bottom: 100px;
+  }
+
+  .chef-info h3 {
+    font-size: 22px;
+  }
+
+  .chef-info p {
+    font-size: 14px;
+    max-width: 100%;
+  }
+
+  /* Team grid jadi 1 kolom */
+  .team-grid {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+
+  .team-member h4 {
+    font-size: 16px;
+  }
+
+  .team-member span {
+    font-size: 12px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .team-header h2 {
+    font-size: 30px;
+  }
+
+  .team-img {
+    aspect-ratio: 3 / 4; /* tetap portrait, jangan diubah */
+  }
+
+}
+
+/* ================= RESERVATION ================= */
+
+.reservation {
+  padding: 200px 8vw;
+  background: #ffffff;
+  text-align: center;
+}
+
+.reservation-content {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.reservation-sub {
+  font-size: 14px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #888;
+  margin-bottom: 30px;
+}
+
+.reservation h2 {
+  font-size: 64px;
+  font-weight: 300;
+  line-height: 1.3;
+  margin-bottom: 60px;
+  color: #111;
+}
+
+/* Button */
+
+.reservation-btn {
+  display: inline-block;
+  padding: 18px 48px;
+  border: 1px solid #111;
+  text-decoration: none;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #111;
+  transition: all 0.4s ease;
+}
+
+.reservation-btn:hover {
+  background: #111;
+  color: #fff;
+}
+
+@media (max-width: 1024px) {
+
+  .reservation {
+    padding: 160px 6vw;
+  }
+
+  .reservation h2 {
+    font-size: 48px;
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  .reservation {
+    padding: 120px 8vw;
+  }
+
+  .reservation-sub {
+    font-size: 12px;
+    letter-spacing: 2px;
+  }
+
+  .reservation h2 {
+    font-size: 32px;
+    margin-bottom: 40px;
+  }
+
+  .reservation-btn {
+    padding: 16px 36px;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .reservation {
+    padding: 100px 8vw;
+  }
+
+  .reservation h2 {
+    font-size: 26px;
+    line-height: 1.4;
+  }
+
+  .reservation-btn {
+    width: 100%;
+    max-width: 280px;
+  }
+
+}
+
+/* ================= FOOTER ================= */
+
+.footer {
+  padding: 120px 8vw 60px;
+  background: #ffffff;
+  border-top: 1px solid #eee;
+}
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 80px;
+}
+
+.footer h3 {
+  font-size: 22px;
+  font-weight: 400;
+  margin-bottom: 15px;
+}
+
+.footer p,
+.footer a {
+  font-size: 14px;
+  color: #666;
+  text-decoration: none;
+  display: block;
+  margin-bottom: 12px;
+  transition: color 0.3s ease;
+}
+
+.footer a:hover {
+  color: #111;
+}
+
+.footer-bottom {
+  text-align: center;
+  font-size: 12px;
+  color: #999;
+}
+
+@media (max-width: 1024px) {
+
+  .footer {
+    padding: 100px 6vw 50px;
+  }
+
+  .footer-inner {
+    gap: 40px;
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  .footer {
+    padding: 80px 8vw 40px;
+  }
+
+  .footer-inner > div {
+    padding-bottom: 30px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .footer-inner > div:last-child {
+    border-bottom: none;
+  }
+
+  .footer h3 {
+    font-size: 20px;
+  }
+
+  .footer p,
+  .footer a {
+    font-size: 13px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .footer {
+    padding: 60px 8vw 30px;
+  }
+
+  .footer-bottom {
+    font-size: 11px;
+  }
+
+}
